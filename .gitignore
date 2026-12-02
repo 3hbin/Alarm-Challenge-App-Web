@@ -1,0 +1,9 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.jks
+*.keystore
+local.properties
+node_modules/
+.idea/
