@@ -1,16 +1,19 @@
 {
-  "versionName": "4.52.06",
-  "versionCode": 45206,
-  "versionTitle": "Challenge Evolution",
+  "versionName": "4.52.07",
+  "versionCode": 45207,
+  "versionTitle": "Challenge Alarm 4.52.07",
   "releaseDate": "2026-12-02",
-  "tag": "v4.52.06",
+  "tag": "v4.52.07",
   "changelog": [
-    "Cập nhật liên kết chính sách quyền riêng tư (repo web công khai)",
-    "Kiểm tra cập nhật qua update.json công khai khi repo Android private",
-    "ADB Control, i18n, sửa chuông liên tục"
+    "Alarm keeps ringing until dismiss or snooze",
+    "More reliable alarm service playback",
+    "Privacy page on public web (auto language)",
+    "Update check via public update.json",
+    "ADB Control (enable in Settings)",
+    "Material 3 volume and localization"
   ],
-  "apkUrl": "https://apkpure.com/p/com.alarmclock.dongho",
-  "apkSize": 0,
+  "apkUrl": "https://github.com/3hbin/Alarm-Challenge-App-Web/releases/download/v4.52.07/AlarmClockApp-Release.apk",
+  "apkSize": 69300000,
   "sha256": "",
   "mandatory": false
 }
