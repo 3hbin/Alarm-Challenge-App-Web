@@ -1,0 +1,16 @@
+{
+  "versionName": "4.52.06",
+  "versionCode": 45206,
+  "versionTitle": "Challenge Evolution",
+  "releaseDate": "2026-12-02",
+  "tag": "v4.52.06",
+  "changelog": [
+    "Cập nhật liên kết chính sách quyền riêng tư (repo web công khai)",
+    "Kiểm tra cập nhật qua update.json công khai khi repo Android private",
+    "ADB Control, i18n, sửa chuông liên tục"
+  ],
+  "apkUrl": "https://apkpure.com/p/com.alarmclock.dongho",
+  "apkSize": 0,
+  "sha256": "",
+  "mandatory": false
+}

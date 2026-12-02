@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Chính sách quyền riêng tư — Báo thức Challenge</title>
-<meta name="description" content="Chính sách quyền riêng tư của app Báo thức Challenge. Mã nguồn trên GitHub 3hbin/AlarmClockApp." />
+<meta name="description" content="Chính sách quyền riêng tư của app Báo thức Challenge. Trang chính sách công khai. Ứng dụng: Báo thức Challenge (com.alarmclock.dongho)." />
 <meta name="theme-color" content="#4f5bff" />
 <style>
 :root{--bg:#f3f5fc;--card:#fff;--ink:#141830;--muted:#667085;--line:#e4e8f4;--b1:#4f5bff;--b2:#8b5cff;--b3:#22d3ee;--soft:#eef1ff;--glass:rgba(255,255,255,.72);--sh:0 10px 30px rgba(30,40,100,.08)}
@@ -86,12 +86,29 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem}
 .hero,.chips{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}.chips{animation-delay:.25s}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+
+/* Material 3 progress + reload */
+.m3-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.92);transition:opacity .35s ease,visibility .35s}
+.m3-overlay.hide{opacity:0;visibility:hidden;pointer-events:none}
+.m3-progress{width:48px;height:48px;border-radius:50%;border:4px solid #E8DEF8;border-top-color:#6750A4;animation:m3spin 0.9s linear infinite}
+@keyframes m3spin{to{transform:rotate(360deg)}}
+.m3-overlay p{margin-top:16px;color:#49454F;font:500 14px/1.4 system-ui,sans-serif}
+.m3-reload{position:fixed;right:20px;bottom:24px;z-index:10000;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border:none;border-radius:16px;background:#6750A4;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 4px 12px rgba(103,80,164,.35);cursor:pointer}
+.m3-reload:active{transform:scale(.97);background:#5B4596}
+.m3-reload svg{width:18px;height:18px;fill:currentColor}
+
+
+.lang-bar{position:fixed;top:56px;right:12px;z-index:10001;display:flex;flex-wrap:wrap;gap:6px;max-width:min(92vw,320px);justify-content:flex-end}
+.lang-bar button{border:0;border-radius:999px;padding:6px 10px;font:600 11px/1 system-ui,sans-serif;background:rgba(255,255,255,.9);color:#1C1B1F;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+.lang-bar button.on{background:#6750A4;color:#fff}
+@media(max-width:600px){.lang-bar{top:auto;bottom:80px}}
+
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <nav><div class="navin">
-  <a href="#luu" class="on">Lưu trữ</a><a href="#quyen">Quyền</a><a href="#google">Google</a><a href="#khong">Cam kết</a><a href="#lienhe">Liên hệ</a>
+  <a href="#luu" class="on" data-i18n-nav-store>Lưu trữ</a><a href="#quyen" data-i18n-nav-perm>Quyền</a><a href="#google" data-i18n-nav-google>Google</a><a href="#khong" data-i18n-nav-commit>Cam kết</a><a href="#lienhe" data-i18n-nav-contact>Liên hệ</a>
   <button id="tg" aria-label="Đổi giao diện sáng/tối">🌓</button>
 </div></nav>
 
@@ -100,13 +117,13 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem}
     <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div>
     <div class="hero-row">
       <div class="hero-txt">
-        <div class="badge"><span class="dot"></span>Báo thức Challenge</div>
-        <h1><span>Chính sách quyền riêng tư</span></h1>
-        <p>App đặt giờ kêu trên Android. App chỉ lấy dữ liệu khi bạn bật tính năng cần dữ liệu đó. Không bán dữ liệu. Không bắt buộc đăng nhập mới dùng được báo thức.</p>
+        <div class="badge"><span class="dot"></span><span data-i18n-badge>Báo thức Challenge</span></div>
+        <h1><span data-i18n-h1>Chính sách quyền riêng tư</span></h1>
+        <p data-i18n-hero>App đặt giờ kêu trên Android. App chỉ lấy dữ liệu khi bạn bật tính năng cần dữ liệu đó. Không bán dữ liệu. Không bắt buộc đăng nhập mới dùng được báo thức.</p>
         <div class="links">
-          <a href="https://github.com/3hbin/AlarmClockApp">⭐ Repo GitHub</a>
-          <a href="https://github.com/3hbin/AlarmClockApp/releases">⬇ Tải bản mới</a>
-          <a href="mailto:vn812013@gmail.com">✉ Gửi email</a>
+          <a href="https://github.com/3hbin/Alarm-Challenge-App-Web"><span data-i18n-repo-web>⭐ Repo Web</span></a>
+          <a href="https://apkpure.com/p/com.alarmclock.dongho"><span data-i18n-dl>⬇ Tải app</span></a>
+          <a href="mailto:vn812013@gmail.com"><span data-i18n-mail>✉ Gửi email</span></a>
         </div>
       </div>
       <svg class="clock" viewBox="0 0 120 120" aria-hidden="true">
@@ -119,59 +136,61 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:.92rem}
   </header>
 
   <div class="chips">
-    <div class="chip"><i>🚫</i>Không bán dữ liệu</div>
-    <div class="chip"><i>📵</i>Không quảng cáo</div>
-    <div class="chip"><i>📱</i>Lưu trên máy bạn</div>
-    <div class="chip"><i>🔓</i>Không bắt buộc đăng nhập</div>
+    <div class="chip"><i>🚫</i><span data-i18n-chip1>Không bán dữ liệu</span></div>
+    <div class="chip"><i>📵</i><span data-i18n-chip2>Không quảng cáo</span></div>
+    <div class="chip"><i>📱</i><span data-i18n-chip3>Lưu trên máy bạn</span></div>
+    <div class="chip"><i>🔓</i><span data-i18n-chip4>Không bắt buộc đăng nhập</span></div>
   </div>
 
   <div class="sec"><section class="card rv">
-    <div class="repo"><div><strong>Mã nguồn của tôi</strong><span class="muted">3hbin / AlarmClockApp</span></div><a class="pill" href="https://github.com/3hbin/AlarmClockApp">Mở repo →</a></div>
-    <p class="muted" style="margin:12px 0 0">Cập nhật: 11/10/2026 · Package: com.alarmclock.dongho</p>
+    <div class="repo"><div><strong data-i18n-web-doc>Trang web & tài liệu</strong><span class="muted">3hbin / Alarm-Challenge-App-Web</span></div><a class="pill" href="https://github.com/3hbin/Alarm-Challenge-App-Web"><span data-i18n-open-repo>Mở repo →</span></a></div>
+    <p class="muted" style="margin:12px 0 0"><span data-i18n-updated>Cập nhật: 02/12/2026 · App version 4.52.06 · Package: com.alarmclock.dongho</span></p>
+    <p class="muted" style="margin:8px 0 0"><span data-i18n-private>Mã nguồn Android (private): chỉ chủ sở hữu repo mới truy cập.</span></p>
   </section></div>
 
   <div class="sec two">
     <section class="card rv" id="luu"><div class="ic">💾</div>
-      <h2>App lưu gì trên máy</h2>
+      <h2 data-i18n-h-store>App lưu gì trên máy</h2>
       <ul>
-        <li>Giờ báo thức, tên, màu, lặp lại, báo lại và ghi chú.</li>
-        <li>Nhạc chuông và cài đặt trong app.</li>
-        <li>Lịch sử chat AI, nếu bạn dùng tab Chat.</li>
-        <li>Dữ liệu này nằm trên điện thoại của bạn.</li>
+        <li data-i18n-s1>Giờ báo thức, tên, màu, lặp lại, báo lại và ghi chú.</li>
+        <li data-i18n-s2>Nhạc chuông và cài đặt trong app.</li>
+        <li data-i18n-s3>Lịch sử chat AI, nếu bạn dùng tab Chat.</li>
+        <li data-i18n-s4>Dữ liệu này nằm trên điện thoại của bạn.</li>
       </ul>
     </section>
     <section class="card rv" id="quyen"><div class="ic">🔑</div>
-      <h2>App xin quyền để làm gì</h2>
+      <h2 data-i18n-h-perm>App xin quyền để làm gì</h2>
       <ul>
-        <li>Thông báo: kêu đúng giờ và hiện báo thức.</li>
-        <li>Camera: chỉ khi dùng thử thách quét mặt hoặc tính năng cần ảnh.</li>
-        <li>Micro: chỉ khi bạn tự ghi lời chào.</li>
-        <li>Vị trí: chỉ khi bạn bật thời tiết hoặc xem vị trí thiết bị.</li>
-        <li>Internet: đăng nhập Google, thời tiết hoặc dịch vụ bạn tự bật.</li>
+        <li data-i18n-p1>Thông báo: kêu đúng giờ và hiện báo thức.</li>
+        <li data-i18n-p2>Camera: chỉ khi dùng thử thách quét mặt hoặc tính năng cần ảnh.</li>
+        <li data-i18n-p3>Micro: chỉ khi bạn tự ghi lời chào.</li>
+        <li data-i18n-p4>Vị trí: chỉ khi bạn bật thời tiết hoặc xem vị trí thiết bị.</li>
+        <li data-i18n-p5>Internet: đăng nhập Google, thời tiết hoặc dịch vụ bạn tự bật.</li>
       </ul>
     </section>
     <section class="card rv" id="google"><div class="ic">☁️</div>
-      <h2>Đăng nhập Google</h2>
-      <p style="margin:0">Nếu bạn tự đăng nhập Google, bản sao báo thức có thể được lưu theo tài khoản đó để mở lại trên máy khác. Bạn có thể không dùng tính năng này. Đăng xuất sẽ gỡ thiết bị hiện tại khỏi danh sách máy của tài khoản.</p>
+      <h2 data-i18n-h-google>Đăng nhập Google</h2>
+      <p style="margin:0" data-i18n-p-google>Nếu bạn tự đăng nhập Google, bản sao báo thức có thể được lưu theo tài khoản đó để mở lại trên máy khác. Bạn có thể không dùng tính năng này. Đăng xuất sẽ gỡ thiết bị hiện tại khỏi danh sách máy của tài khoản.</p>
     </section>
     <section class="card rv no" id="khong"><div class="ic">🛡️</div>
-      <h2>App không làm gì</h2>
+      <h2 data-i18n-h-no>App không làm gì</h2>
       <ul>
-        <li>Không bán dữ liệu.</li>
-        <li>Không đưa dữ liệu cho quảng cáo.</li>
-        <li>Không xin camera hoặc vị trí lúc vừa mở app.</li>
-        <li>Không bắt buộc đăng nhập mới đặt được báo thức.</li>
+        <li data-i18n-n1>Không bán dữ liệu.</li>
+        <li data-i18n-n2>Không đưa dữ liệu cho quảng cáo.</li>
+        <li data-i18n-n3>Không xin camera hoặc vị trí lúc vừa mở app.</li>
+        <li data-i18n-n4>Không bắt buộc đăng nhập mới đặt được báo thức.</li>
       </ul>
     </section>
   </div>
 
   <div class="sec"><section class="card rv" id="lienhe"><div class="ic">💌</div>
-    <h2>Liên hệ</h2>
-    <p style="margin:0 0 6px">Nếu muốn hỏi hoặc yêu cầu xóa dữ liệu, gửi email cho một trong hai địa chỉ:</p>
-    <div class="mail"><a href="mailto:vn812013@gmail.com">vn812013@gmail.com</a><button data-c="vn812013@gmail.com">Sao chép</button></div>
-    <div class="mail"><a href="mailto:vn797077@gmail.com">vn797077@gmail.com</a><button data-c="vn797077@gmail.com">Sao chép</button></div>
-    <p class="url">Repo: <a href="https://github.com/3hbin/AlarmClockApp">https://github.com/3hbin/AlarmClockApp</a></p>
-    <p class="url" style="margin:0">Trang này: <a href="https://3hbin.github.io/AlarmClockApp/privacy.html">https://3hbin.github.io/AlarmClockApp/privacy.html</a></p>
+    <h2 data-i18n-h-contact>Liên hệ</h2>
+    <p style="margin:0 0 6px"><span data-i18n-p-contact>Nếu muốn hỏi hoặc yêu cầu xóa dữ liệu, gửi email cho một trong hai địa chỉ:</span></p>
+    <div class="mail"><a href="mailto:vn812013@gmail.com">vn812013@gmail.com</a><button data-c="vn812013@gmail.com" data-i18n-copy>Sao chép</button></div>
+    <div class="mail"><a href="mailto:vn797077@gmail.com">vn797077@gmail.com</a><button data-c="vn797077@gmail.com" data-i18n-copy>Sao chép</button></div>
+    <p class="url">Repo web: <a href="https://github.com/3hbin/Alarm-Challenge-App-Web">https://github.com/3hbin/Alarm-Challenge-App-Web</a></p>
+    <p class="url" style="margin:0">Trang này: <a href="https://3hbin.github.io/Alarm-Challenge-App-Web/">https://3hbin.github.io/Alarm-Challenge-App-Web/</a></p>
+    <p class="url" style="margin:8px 0 0">Tải app: <a href="https://apkpure.com/p/com.alarmclock.dongho">https://apkpure.com/p/com.alarmclock.dongho</a></p>
   </section></div>
 
   <footer>© 2026 3hbin · Báo thức Challenge</footer>
@@ -204,5 +223,436 @@ var to=d.getElementById('toast'),tm;
 d.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){var v=b.dataset.c;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){}).then(function(){to.textContent='Đã sao chép '+v;to.classList.add('show');clearTimeout(tm);tm=setTimeout(function(){to.classList.remove('show')},1800)})}});
 })();
 </script>
+
+<div class="m3-overlay" id="m3Overlay" aria-live="polite">
+  <div class="m3-progress" role="progressbar" aria-label="Loading"></div>
+  <p data-i18n-loading>Đang tải…</p>
+</div>
+<button type="button" class="m3-reload" id="m3Reload" title="Tải lại trang">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V3L8 7l4 4V8c2.76 0 5 2.24 5 5a5 5 0 0 1-9.9 1h-2.02A7 7 0 0 0 19 13c0-3.87-3.13-7-7-7z"/></svg>
+  <span data-i18n-reload>Tải lại</span>
+</button>
+<script>
+(function(){
+  var ov = document.getElementById('m3Overlay');
+  function hide(){ if(ov) ov.classList.add('hide'); }
+  if(document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide);
+  setTimeout(hide, 2500);
+  var btn = document.getElementById('m3Reload');
+  if(btn) btn.addEventListener('click', function(){
+    if(ov){ ov.classList.remove('hide'); }
+    location.reload();
+  });
+})();
+</script>
+
+
+<script>
+(function(){
+  var T = {
+    vi: {
+      title: "Chính sách quyền riêng tư — Báo thức Challenge",
+      nav_store: "Lưu trữ", nav_perm: "Quyền", nav_google: "Google", nav_commit: "Cam kết", nav_contact: "Liên hệ",
+      badge: "Báo thức Challenge",
+      h1: "Chính sách quyền riêng tư",
+      hero: "App đặt giờ kêu trên Android. App chỉ lấy dữ liệu khi bạn bật tính năng cần dữ liệu đó. Không bán dữ liệu. Không bắt buộc đăng nhập mới dùng được báo thức.",
+      repo_web: "⭐ Repo Web", dl: "⬇ Tải app", mail: "✉ Gửi email",
+      chip1: "Không bán dữ liệu", chip2: "Không quảng cáo", chip3: "Lưu trên máy bạn", chip4: "Không bắt buộc đăng nhập",
+      web_doc: "Trang web & tài liệu", open_repo: "Mở repo →",
+      updated: "Cập nhật: 02/12/2026 · App version 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Mã nguồn Android (private): chỉ chủ sở hữu repo mới truy cập.",
+      h_store: "App lưu gì trên máy",
+      li_s1: "Giờ báo thức, tên, màu, lặp lại, báo lại và ghi chú.",
+      li_s2: "Nhạc chuông và cài đặt trong app.",
+      li_s3: "Lịch sử chat AI, nếu bạn dùng tab Chat.",
+      li_s4: "Dữ liệu này nằm trên điện thoại của bạn.",
+      h_perm: "App xin quyền để làm gì",
+      li_p1: "Thông báo: kêu đúng giờ và hiện báo thức.",
+      li_p2: "Camera: chỉ khi dùng thử thách quét mặt hoặc tính năng cần ảnh.",
+      li_p3: "Micro: chỉ khi bạn tự ghi lời chào.",
+      li_p4: "Vị trí: chỉ khi bạn bật thời tiết hoặc xem vị trí thiết bị.",
+      li_p5: "Internet: đăng nhập Google, thời tiết hoặc dịch vụ bạn tự bật.",
+      h_google: "Đăng nhập Google",
+      p_google: "Nếu bạn tự đăng nhập Google, bản sao báo thức có thể được lưu theo tài khoản đó để mở lại trên máy khác. Bạn có thể không dùng tính năng này. Đăng xuất sẽ gỡ thiết bị hiện tại khỏi danh sách máy của tài khoản.",
+      h_no: "App không làm gì",
+      li_n1: "Không bán dữ liệu.",
+      li_n2: "Không đưa dữ liệu cho quảng cáo.",
+      li_n3: "Không xin camera hoặc vị trí lúc vừa mở app.",
+      li_n4: "Không bắt buộc đăng nhập mới đặt được báo thức.",
+      h_contact: "Liên hệ",
+      p_contact: "Nếu muốn hỏi hoặc yêu cầu xóa dữ liệu, gửi email cho một trong hai địa chỉ bên dưới.",
+      copy: "Sao chép",
+      loading: "Đang tải…",
+      reload: "Tải lại",
+      page_this: "Trang này:",
+      dl_app: "Tải app:"
+    },
+    en: {
+      title: "Privacy Policy — Challenge Alarm",
+      nav_store: "Storage", nav_perm: "Permissions", nav_google: "Google", nav_commit: "Promises", nav_contact: "Contact",
+      badge: "Challenge Alarm",
+      h1: "Privacy Policy",
+      hero: "An Android alarm clock app. It only uses data when you turn on a feature that needs it. No data selling. Login is not required to use alarms.",
+      repo_web: "⭐ Web repo", dl: "⬇ Get the app", mail: "✉ Email",
+      chip1: "No data selling", chip2: "No ads", chip3: "Stored on your phone", chip4: "Login optional",
+      web_doc: "Website & docs", open_repo: "Open repo →",
+      updated: "Updated: 2026-12-02 · App version 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Android source is private: only the owner can access it.",
+      h_store: "What is stored on the device",
+      li_s1: "Alarm times, labels, colors, repeats, snooze, and notes.",
+      li_s2: "Ringtones and in-app settings.",
+      li_s3: "AI chat history if you use Chat.",
+      li_s4: "This data stays on your phone.",
+      h_perm: "Why permissions are requested",
+      li_p1: "Notifications: ring on time and show the alarm screen.",
+      li_p2: "Camera: only for face challenges or features that need a photo.",
+      li_p3: "Microphone: only if you record a greeting yourself.",
+      li_p4: "Location: only if you enable weather or device location features.",
+      li_p5: "Internet: Google sign-in, weather, or services you enable.",
+      h_google: "Google sign-in",
+      p_google: "If you sign in with Google, alarm backups may be stored with that account so you can restore on another device. This is optional. Signing out removes this device from the account device list.",
+      h_no: "What the app does not do",
+      li_n1: "Does not sell data.",
+      li_n2: "Does not share data for advertising.",
+      li_n3: "Does not ask for camera or location on first launch.",
+      li_n4: "Does not require login to set alarms.",
+      h_contact: "Contact",
+      p_contact: "For questions or data deletion requests, email one of the addresses below.",
+      copy: "Copy",
+      loading: "Loading…",
+      reload: "Reload",
+      page_this: "This page:",
+      dl_app: "Download app:"
+    },
+    ja: {
+      title: "プライバシーポリシー — チャレンジアラーム",
+      nav_store: "保存", nav_perm: "権限", nav_google: "Google", nav_commit: "方針", nav_contact: "連絡",
+      badge: "チャレンジアラーム",
+      h1: "プライバシーポリシー",
+      hero: "Android の目覚まし時計アプリです。必要な機能をオンにしたときだけデータを使います。データの販売はありません。アラーム利用にログインは不要です。",
+      repo_web: "⭐ Web リポジトリ", dl: "⬇ アプリを入手", mail: "✉ メール",
+      chip1: "データ販売なし", chip2: "広告なし", chip3: "端末内に保存", chip4: "ログイン任意",
+      web_doc: "ウェブサイトと資料", open_repo: "リポジトリを開く →",
+      updated: "更新: 2026-12-02 · アプリ 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Android ソースは private です。所有者のみアクセスできます。",
+      h_store: "端末に保存されるもの",
+      li_s1: "アラーム時刻、名前、色、繰り返し、スヌーズ、メモ。",
+      li_s2: "着信音とアプリ内設定。",
+      li_s3: "チャットを使う場合の AI 履歴。",
+      li_s4: "データはお客様の端末に残ります。",
+      h_perm: "権限が必要な理由",
+      li_p1: "通知: 定刻に鳴らしアラーム画面を表示。",
+      li_p2: "カメラ: 顔チャレンジや写真が必要な機能のみ。",
+      li_p3: "マイク: 自分で挨拶を録音する場合のみ。",
+      li_p4: "位置情報: 天気や位置機能をオンにした場合のみ。",
+      li_p5: "インターネット: Google ログイン、天気、有効にしたサービス。",
+      h_google: "Google ログイン",
+      p_google: "Google でログインすると、アラームのバックアップをアカウントに保存し、別の端末で復元できます。任意です。ログアウトするとこの端末がアカウントの端末一覧から外れます。",
+      h_no: "行わないこと",
+      li_n1: "データを販売しません。",
+      li_n2: "広告のためにデータを渡しません。",
+      li_n3: "初回起動でカメラや位置を要求しません。",
+      li_n4: "アラーム設定にログインは必須ではありません。",
+      h_contact: "お問い合わせ",
+      p_contact: "質問やデータの削除依頼は、下記いずれかのメールへ。",
+      copy: "コピー",
+      loading: "読み込み中…",
+      reload: "再読み込み",
+      page_this: "このページ:",
+      dl_app: "アプリ:"
+    },
+    zh: {
+      title: "隐私政策 — 挑战闹钟",
+      nav_store: "存储", nav_perm: "权限", nav_google: "Google", nav_commit: "承诺", nav_contact: "联系",
+      badge: "挑战闹钟",
+      h1: "隐私政策",
+      hero: "Android 闹钟应用。仅在您开启需要数据的功能时使用数据。不出售数据。使用闹钟无需登录。",
+      repo_web: "⭐ 网页仓库", dl: "⬇ 下载应用", mail: "✉ 邮件",
+      chip1: "不出售数据", chip2: "无广告", chip3: "保存在本机", chip4: "登录可选",
+      web_doc: "网站与文档", open_repo: "打开仓库 →",
+      updated: "更新: 2026-12-02 · 应用 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Android 源码为私有，仅所有者可访问。",
+      h_store: "本机保存哪些内容",
+      li_s1: "闹钟时间、名称、颜色、重复、贪睡与备注。",
+      li_s2: "铃声与应用内设置。",
+      li_s3: "若使用聊天，则保存 AI 聊天记录。",
+      li_s4: "数据保留在您的手机上。",
+      h_perm: "为何申请权限",
+      li_p1: "通知：准时响铃并显示闹钟界面。",
+      li_p2: "相机：仅用于人脸挑战或需要照片的功能。",
+      li_p3: "麦克风：仅当您自行录制问候语。",
+      li_p4: "位置：仅当您开启天气或位置相关功能。",
+      li_p5: "网络：Google 登录、天气或您启用的服务。",
+      h_google: "Google 登录",
+      p_google: "若您使用 Google 登录，闹钟备份可能保存在该账号下以便在其他设备恢复。此功能可选。退出登录会将本机从账号设备列表中移除。",
+      h_no: "应用不会做什么",
+      li_n1: "不出售数据。",
+      li_n2: "不将数据用于广告。",
+      li_n3: "首次打开时不索要相机或位置。",
+      li_n4: "设置闹钟无需强制登录。",
+      h_contact: "联系",
+      p_contact: "如有疑问或需要删除数据，请发送邮件至下列地址之一。",
+      copy: "复制",
+      loading: "加载中…",
+      reload: "重新加载",
+      page_this: "本页:",
+      dl_app: "下载应用:"
+    },
+    ko: {
+      title: "개인정보 처리방침 — 챌린지 알람",
+      nav_store: "저장", nav_perm: "권한", nav_google: "Google", nav_commit: "약속", nav_contact: "문의",
+      badge: "챌린지 알람",
+      h1: "개인정보 처리방침",
+      hero: "Android 알람 앱입니다. 필요한 기능을 켤 때만 데이터를 사용합니다. 데이터를 판매하지 않으며, 알람 사용에 로그인은 필수가 아닙니다.",
+      repo_web: "⭐ 웹 저장소", dl: "⬇ 앱 받기", mail: "✉ 이메일",
+      chip1: "데이터 판매 없음", chip2: "광고 없음", chip3: "기기에 저장", chip4: "로그인 선택",
+      web_doc: "웹사이트 및 문서", open_repo: "저장소 열기 →",
+      updated: "업데이트: 2026-12-02 · 앱 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Android 소스는 비공개이며 소유자만 접근할 수 있습니다.",
+      h_store: "기기에 저장되는 내용",
+      li_s1: "알람 시간, 이름, 색, 반복, 다시 알림, 메모.",
+      li_s2: "벨소리 및 앱 설정.",
+      li_s3: "채팅을 쓰면 AI 채팅 기록.",
+      li_s4: "데이터는 사용자 휴대폰에 남습니다.",
+      h_perm: "권한을 요청하는 이유",
+      li_p1: "알림: 정각에 울리고 알람 화면 표시.",
+      li_p2: "카메라: 얼굴 챌린지 또는 사진이 필요한 기능만.",
+      li_p3: "마이크: 사용자가 직접 인사말을 녹음할 때만.",
+      li_p4: "위치: 날씨/위치 기능을 켠 경우만.",
+      li_p5: "인터넷: Google 로그인, 날씨, 사용자가 켠 서비스.",
+      h_google: "Google 로그인",
+      p_google: "Google로 로그인하면 알람 백업을 계정에 저장해 다른 기기에서 복원할 수 있습니다. 선택 사항입니다. 로그아웃 시 이 기기가 계정 기기 목록에서 제거됩니다.",
+      h_no: "하지 않는 일",
+      li_n1: "데이터를 판매하지 않습니다.",
+      li_n2: "광고를 위해 데이터를 공유하지 않습니다.",
+      li_n3: "첫 실행 시 카메라/위치를 요구하지 않습니다.",
+      li_n4: "알람 설정에 로그인이 필수는 아닙니다.",
+      h_contact: "문의",
+      p_contact: "문의 또는 데이터 삭제 요청은 아래 이메일로 보내 주세요.",
+      copy: "복사",
+      loading: "로딩 중…",
+      reload: "새로고침",
+      page_this: "이 페이지:",
+      dl_app: "앱 다운로드:"
+    },
+    fr: {
+      title: "Politique de confidentialité — Réveil Challenge",
+      nav_store: "Stockage", nav_perm: "Autorisations", nav_google: "Google", nav_commit: "Engagements", nav_contact: "Contact",
+      badge: "Réveil Challenge",
+      h1: "Politique de confidentialité",
+      hero: "Application de réveil Android. Les données ne sont utilisées que si vous activez une fonction qui en a besoin. Aucune vente de données. La connexion n’est pas obligatoire pour les alarmes.",
+      repo_web: "⭐ Dépôt web", dl: "⬇ Télécharger", mail: "✉ E-mail",
+      chip1: "Pas de vente de données", chip2: "Sans pub", chip3: "Sur votre téléphone", chip4: "Connexion facultative",
+      web_doc: "Site et documentation", open_repo: "Ouvrir le dépôt →",
+      updated: "Mis à jour : 2026-12-02 · App 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Le code Android est privé : seul le propriétaire y a accès.",
+      h_store: "Ce qui est stocké sur l’appareil",
+      li_s1: "Heures d’alarme, libellés, couleurs, répétition, report et notes.",
+      li_s2: "Sonneries et réglages de l’application.",
+      li_s3: "Historique du chat IA si vous utilisez Chat.",
+      li_s4: "Ces données restent sur votre téléphone.",
+      h_perm: "Pourquoi des autorisations",
+      li_p1: "Notifications : sonner à l’heure et afficher l’alarme.",
+      li_p2: "Caméra : uniquement pour les défis visage ou les photos.",
+      li_p3: "Micro : uniquement si vous enregistrez un message.",
+      li_p4: "Localisation : uniquement si météo ou position est activée.",
+      li_p5: "Internet : connexion Google, météo ou services activés.",
+      h_google: "Connexion Google",
+      p_google: "Si vous vous connectez avec Google, une sauvegarde des alarmes peut être liée au compte pour restauration sur un autre appareil. C’est facultatif. La déconnexion retire cet appareil de la liste du compte.",
+      h_no: "Ce que l’app ne fait pas",
+      li_n1: "Ne vend pas les données.",
+      li_n2: "Ne partage pas les données pour la publicité.",
+      li_n3: "Ne demande pas caméra ni position au premier lancement.",
+      li_n4: "N’exige pas de connexion pour créer une alarme.",
+      h_contact: "Contact",
+      p_contact: "Pour une question ou une demande de suppression, écrivez à l’une des adresses ci-dessous.",
+      copy: "Copier",
+      loading: "Chargement…",
+      reload: "Recharger",
+      page_this: "Cette page :",
+      dl_app: "Télécharger l’app :"
+    },
+    ru: {
+      title: "Политика конфиденциальности — Будильник Challenge",
+      nav_store: "Хранение", nav_perm: "Права", nav_google: "Google", nav_commit: "Обещания", nav_contact: "Контакты",
+      badge: "Будильник Challenge",
+      h1: "Политика конфиденциальности",
+      hero: "Приложение-будильник для Android. Данные используются только когда вы включаете нужную функцию. Данные не продаются. Вход не обязателен для будильников.",
+      repo_web: "⭐ Web-репозиторий", dl: "⬇ Скачать", mail: "✉ Почта",
+      chip1: "Без продажи данных", chip2: "Без рекламы", chip3: "На вашем телефоне", chip4: "Вход по желанию",
+      web_doc: "Сайт и документы", open_repo: "Открыть репозиторий →",
+      updated: "Обновлено: 2026-12-02 · Приложение 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Исходники Android закрыты: доступ только у владельца.",
+      h_store: "Что хранится на устройстве",
+      li_s1: "Время будильников, названия, цвета, повтор, отложить и заметки.",
+      li_s2: "Мелодии и настройки приложения.",
+      li_s3: "История ИИ-чата, если вы пользуетесь чатом.",
+      li_s4: "Данные остаются на вашем телефоне.",
+      h_perm: "Зачем нужны разрешения",
+      li_p1: "Уведомления: звонок вовремя и экран будильника.",
+      li_p2: "Камера: только для испытаний с лицом или фото.",
+      li_p3: "Микрофон: только если вы сами записываете приветствие.",
+      li_p4: "Геолокация: только при включённой погоде или местоположении.",
+      li_p5: "Интернет: вход Google, погода или включённые вами сервисы.",
+      h_google: "Вход через Google",
+      p_google: "При входе через Google резервная копия будильников может храниться в аккаунте для восстановления на другом устройстве. Это необязательно. Выход удаляет это устройство из списка устройств аккаунта.",
+      h_no: "Чего приложение не делает",
+      li_n1: "Не продаёт данные.",
+      li_n2: "Не передаёт данные для рекламы.",
+      li_n3: "Не запрашивает камеру или геолокацию при первом запуске.",
+      li_n4: "Не требует вход для установки будильника.",
+      h_contact: "Контакты",
+      p_contact: "Вопросы или запрос на удаление данных — на один из адресов ниже.",
+      copy: "Копировать",
+      loading: "Загрузка…",
+      reload: "Обновить",
+      page_this: "Эта страница:",
+      dl_app: "Скачать приложение:"
+    },
+    hi: {
+      title: "गोपनीयता नीति — अलार्म चैलेंज",
+      nav_store: "संग्रह", nav_perm: "अनुमतियाँ", nav_google: "Google", nav_commit: "वादा", nav_contact: "संपर्क",
+      badge: "अलार्म चैलेंज",
+      h1: "गोपनीयता नीति",
+      hero: "Android अलार्म ऐप। डेटा तभी उपयोग होता है जब आप ज़रूरी सुविधा चालू करते हैं। डेटा बेचा नहीं जाता। अलार्म के लिए लॉगिन ज़रूरी नहीं।",
+      repo_web: "⭐ वेब रेपो", dl: "⬇ ऐप लें", mail: "✉ ईमेल",
+      chip1: "डेटा बिक्री नहीं", chip2: "विज्ञापन नहीं", chip3: "फ़ोन पर संग्रहीत", chip4: "लॉगिन वैकल्पिक",
+      web_doc: "वेबसाइट और दस्तावेज़", open_repo: "रेपो खोलें →",
+      updated: "अपडेट: 2026-12-02 · ऐप 4.52.06 · Package: com.alarmclock.dongho",
+      private_note: "Android सोर्स निजी है; केवल स्वामी पहुँच सकते हैं।",
+      h_store: "डिवाइस पर क्या सहेजा जाता है",
+      li_s1: "अलार्म समय, नाम, रंग, दोहराव, स्नूज़ और नोट।",
+      li_s2: "रिंगटोन और ऐप सेटिंग।",
+      li_s3: "चैट उपयोग पर AI चैट इतिहास।",
+      li_s4: "यह डेटा आपके फ़ोन पर रहता है।",
+      h_perm: "अनुमतियाँ क्यों",
+      li_p1: "सूचनाएँ: समय पर बजना और अलार्म स्क्रीन।",
+      li_p2: "कैमरा: केवल चेहरा चुनौती या फ़ोटो सुविधा।",
+      li_p3: "माइक: केवल जब आप स्वयं अभिवादन रिकॉर्ड करें।",
+      li_p4: "लोकेशन: केवल मौसम/लोकेशन चालू हो।",
+      li_p5: "इंटरनेट: Google साइन-इन, मौसम या चुनी सेवाएँ।",
+      h_google: "Google साइन-इन",
+      p_google: "Google से साइन-इन पर अलार्म बैकअप खाते में सहेजा जा सकता है ताकि दूसरे डिवाइस पर पुनर्स्थापित हो। यह वैकल्पिक है। साइन-आउट इस डिवाइस को सूची से हटाता है।",
+      h_no: "ऐप क्या नहीं करता",
+      li_n1: "डेटा नहीं बेचता।",
+      li_n2: "विज्ञापन के लिए डेटा नहीं देता।",
+      li_n3: "पहली बार कैमरा/लोकेशन नहीं माँगता।",
+      li_n4: "अलार्म सेट करने के लिए लॉगिन अनिवार्य नहीं।",
+      h_contact: "संपर्क",
+      p_contact: "प्रश्न या डेटा हटाने के लिए नीचे किसी एक ईमेल पर लिखें।",
+      copy: "कॉपी",
+      loading: "लोड हो रहा है…",
+      reload: "फिर से लोड",
+      page_this: "यह पृष्ठ:",
+      dl_app: "ऐप डाउनलोड:"
+    }
+  };
+
+  function detect() {
+    try {
+      var saved = localStorage.getItem('privacy_lang');
+      if (saved && T[saved]) return saved;
+    } catch(e) {}
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    nav = String(nav).toLowerCase();
+    if (nav.indexOf('zh') === 0) return 'zh';
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('ko') === 0) return 'ko';
+    if (nav.indexOf('fr') === 0) return 'fr';
+    if (nav.indexOf('ru') === 0) return 'ru';
+    if (nav.indexOf('hi') === 0) return 'hi';
+    if (nav.indexOf('vi') === 0) return 'vi';
+    if (nav.indexOf('en') === 0) return 'en';
+    return 'en';
+  }
+
+  function apply(lang) {
+    var d = T[lang] || T.en;
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    var map = {
+      'data-i18n-nav-store': d.nav_store,
+      'data-i18n-nav-perm': d.nav_perm,
+      'data-i18n-nav-google': d.nav_google,
+      'data-i18n-nav-commit': d.nav_commit,
+      'data-i18n-nav-contact': d.nav_contact,
+      'data-i18n-badge': d.badge,
+      'data-i18n-h1': d.h1,
+      'data-i18n-hero': d.hero,
+      'data-i18n-repo-web': d.repo_web,
+      'data-i18n-dl': d.dl,
+      'data-i18n-mail': d.mail,
+      'data-i18n-chip1': d.chip1,
+      'data-i18n-chip2': d.chip2,
+      'data-i18n-chip3': d.chip3,
+      'data-i18n-chip4': d.chip4,
+      'data-i18n-web-doc': d.web_doc,
+      'data-i18n-open-repo': d.open_repo,
+      'data-i18n-updated': d.updated,
+      'data-i18n-private': d.private_note,
+      'data-i18n-h-store': d.h_store,
+      'data-i18n-s1': d.li_s1,
+      'data-i18n-s2': d.li_s2,
+      'data-i18n-s3': d.li_s3,
+      'data-i18n-s4': d.li_s4,
+      'data-i18n-h-perm': d.h_perm,
+      'data-i18n-p1': d.li_p1,
+      'data-i18n-p2': d.li_p2,
+      'data-i18n-p3': d.li_p3,
+      'data-i18n-p4': d.li_p4,
+      'data-i18n-p5': d.li_p5,
+      'data-i18n-h-google': d.h_google,
+      'data-i18n-p-google': d.p_google,
+      'data-i18n-h-no': d.h_no,
+      'data-i18n-n1': d.li_n1,
+      'data-i18n-n2': d.li_n2,
+      'data-i18n-n3': d.li_n3,
+      'data-i18n-n4': d.li_n4,
+      'data-i18n-h-contact': d.h_contact,
+      'data-i18n-p-contact': d.p_contact,
+      'data-i18n-copy': d.copy,
+      'data-i18n-loading': d.loading,
+      'data-i18n-reload': d.reload
+    };
+    Object.keys(map).forEach(function(attr) {
+      document.querySelectorAll('[' + attr + ']').forEach(function(el) {
+        if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') el.value = map[attr];
+        else el.textContent = map[attr];
+      });
+    });
+    document.querySelectorAll('.lang-bar button').forEach(function(b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    try { localStorage.setItem('privacy_lang', lang); } catch(e) {}
+  }
+
+  function buildBar() {
+    var bar = document.createElement('div');
+    bar.className = 'lang-bar';
+    bar.setAttribute('aria-label', 'Language');
+    ['vi','en','ja','zh','ko','fr','ru','hi'].forEach(function(code) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-lang', code);
+      b.textContent = ({vi:'VI',en:'EN',ja:'JA',zh:'中文',ko:'KO',fr:'FR',ru:'RU',hi:'HI'})[code];
+      b.addEventListener('click', function(){ apply(code); });
+      bar.appendChild(b);
+    });
+    document.body.appendChild(bar);
+  }
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+  ready(function() {
+    buildBar();
+    apply(detect());
+  });
+  window.__setPrivacyLang = apply;
+})();
+</script>
+
 </body>
 </html>
