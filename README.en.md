@@ -44,17 +44,17 @@ The app reads public `update.json` (not a private Android repo):
 
 ## ADB Control
 
+**Windows CMD:** write the whole command on **one line** (do not use `\\` line breaks).
+
 1. In the app: **Settings → scroll to bottom → enable ADB Control**.  
 2. On PC: USB debugging + `adb devices`.  
 3. Example:
 
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.STATUS \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
-
-adb shell am broadcast -a com.alarmclock.dongho.action.SET_ALARM \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver \
-  --ei hour 7 --ei minute 30 --es label "School"
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.STATUS -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
+```
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.SET_ALARM -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei hour 7 --ei minute 30 --es label "School"
 ```
 
 `result=0` OK · `result=2` ADB Control is off in Settings.

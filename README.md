@@ -122,56 +122,57 @@ Phải thấy thiết bị `device` (không phải `unauthorized`).
 
 ### Cách ghi một lệnh (mẫu)
 
+**Windows CMD — phải viết hết trên MỘT dòng** (dấu `\` **không** nối dòng trên CMD):
+
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.STATUS -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
+```
+
+**Linux / macOS / Git Bash** (có thể xuống dòng bằng `\`):
+
 ```bash
 adb shell am broadcast \
-  -a com.alarmclock.dongho.action.<TÊN_LỆNH> \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver \
-  [tham số --ei / --es / --el]
+  -a com.alarmclock.dongho.action.STATUS \
+  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
 ```
 
 Trên **Termux** (đủ quyền): bỏ `adb shell`, chỉ còn `am broadcast ...`.
 
-### Lệnh ví dụ
+> Đừng copy nguyên chữ `<TÊN_LỆNH>` — phải thay bằng `STATUS`, `SET_ALARM`, `LIST_ALARMS`, …
+
+### Lệnh ví dụ (một dòng — dùng được trên Windows CMD)
 
 **Xem trạng thái**
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.STATUS \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.STATUS -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
 ```
 
 **Đặt báo 7:30 — nhãn "Di hoc"**
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.SET_ALARM \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver \
-  --ei hour 7 --ei minute 30 --es label "Di hoc"
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.SET_ALARM -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei hour 7 --ei minute 30 --es label "Di hoc"
 ```
 
 **Danh sách báo thức**
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.LIST_ALARMS \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.LIST_ALARMS -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
 ```
 
-**Tắt / xóa theo id**
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.DISABLE_ALARM \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei id 1
-
-adb shell am broadcast -a com.alarmclock.dongho.action.DELETE_ALARM \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei id 1
+**Tắt / xóa theo id** (đổi `1` thành id từ LIST_ALARMS)
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.DISABLE_ALARM -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei id 1
+```
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.DELETE_ALARM -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --ei id 1
 ```
 
-**Hẹn giờ 10 phút** (600000 ms)
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.START_TIMER \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver \
-  --el duration_ms 600000
+**Hẹn giờ 10 phút**
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.START_TIMER -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver --el duration_ms 600000
 ```
 
 **Hủy hẹn giờ**
-```bash
-adb shell am broadcast -a com.alarmclock.dongho.action.CANCEL_TIMER \
-  -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
+```bat
+adb shell am broadcast -a com.alarmclock.dongho.action.CANCEL_TIMER -n com.alarmclock.dongho/com.example.alarmclock.AdbCommandReceiver
 ```
 
 ### Ý nghĩa tham số
