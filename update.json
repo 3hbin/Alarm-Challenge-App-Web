@@ -1,0 +1,16 @@
+{
+  "versionName": "4.52.10",
+  "versionCode": 45210,
+  "versionTitle": "Challenge Alarm 4.52.10",
+  "releaseDate": "2026-12-03",
+  "tag": "v4.52.10",
+  "changelog": [
+    "Fix in-app update download and APK verification",
+    "Reject HTML/error pages mistaken for APK",
+    "Public update.json must point to direct .apk URL"
+  ],
+  "apkUrl": "https://github.com/3hbin/Alarm-Challenge-App-Web/releases/download/v4.52.10/AlarmClockApp-Release.apk",
+  "apkSize": 69224928,
+  "sha256": "f9d40327e46490480e446a8ca97293b8a3617de562aca244a46de175c6ce195d",
+  "mandatory": false
+}
